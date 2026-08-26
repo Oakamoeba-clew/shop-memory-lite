@@ -16,6 +16,21 @@ import { sampleMemories, seedContacts } from '@/lib/sample';
 import { loadContacts, loadMemories, saveContacts, saveMemories } from '@/lib/storage';
 import type { Memory, MemoryKind, MemorySource, ShopContact } from '@/lib/types';
 
+function mergeById<T extends { id: string; createdAt?: string }>(base: T[], overlay: T[]): T[] {
+  const map = new Map<string, T>();
+  for (const item of base) map.set(item.id, item);
+  for (const item of overlay) map.set(item.id, item);
+  const merged = [...map.values()];
+  if (merged.some((item) => item.createdAt)) {
+    merged.sort((a, b) => {
+      const aTime = a.createdAt ? new Date(a.createdAt).getTime() : 0;
+      const bTime = b.createdAt ? new Date(b.createdAt).getTime() : 0;
+      return bTime - aTime;
+    });
+  }
+  return merged;
+}
+
 type AddMemoryInput = {
   text: string;
   source: MemorySource;
@@ -50,8 +65,8 @@ export function MemoryProvider({ children }: { children: ReactNode }) {
     (async () => {
       const [storedMemories, storedContacts] = await Promise.all([loadMemories(), loadContacts()]);
       if (cancelled) return;
-      setMemories(storedMemories);
-      setContacts(storedContacts);
+      setMemories((current) => mergeById(storedMemories, current));
+      setContacts((current) => mergeContacts(storedContacts, current));
       setHydrated(true);
     })();
     return () => {
@@ -115,8 +130,11 @@ export function MemoryProvider({ children }: { children: ReactNode }) {
   const loadSampleDay = useCallback(() => {
     setContacts((current) => mergeContacts(current, seedContacts));
     setMemories((current) => {
-      const older = current.filter((memory) => !isSameLocalDay(memory.createdAt));
-      return [...sampleMemories(), ...older];
+      const existingText = new Set(current.map((memory) => memory.text.trim().toLowerCase()));
+      const fresh = sampleMemories().filter(
+        (sample) => !existingText.has(sample.text.trim().toLowerCase()),
+      );
+      return mergeById(current, fresh);
     });
   }, []);
 
