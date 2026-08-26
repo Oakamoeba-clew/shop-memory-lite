@@ -31,6 +31,22 @@ npm run web
 
 The web script serves on port `43123`.
 
+## GitHub Pages
+
+Public web preview:
+
+**https://oakamoeba-clew.github.io/shop-memory-lite/**
+
+Push `main` to [Oakamoeba-clew/shop-memory-lite](https://github.com/Oakamoeba-clew/shop-memory-lite). GitHub Actions exports the Expo web build and deploys it.
+
+One-time GitHub setup:
+
+1. Repo **Settings → Pages**
+2. **Source:** GitHub Actions
+3. If Actions is blocked on a new repo, enable workflows under **Actions**
+
+Then either wait for the next push, or run **Actions → Deploy web to GitHub Pages → Run workflow**.
+
 On-device speech, haptics, SMS, and the real contacts database need a development build or Expo Go on a physical device. The web app is the full capture / people / wrap loop with typed notes and browser speech where the browser allows the microphone.
 
 ## Stack

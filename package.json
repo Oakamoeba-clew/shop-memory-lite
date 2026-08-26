@@ -4,11 +4,17 @@
   "version": "1.0.0",
   "private": true,
   "description": "Hold-to-talk shop floor memory: on-device speech, contacts, send a note, and today's wrap. No paywall.",
+  "homepage": "https://oakamoeba-clew.github.io/shop-memory-lite",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Oakamoeba-clew/shop-memory-lite.git"
+  },
   "scripts": {
     "start": "expo start",
     "android": "expo start --android",
     "ios": "expo start --ios",
     "web": "expo start --web --port 43123",
+    "export:web": "expo export --platform web",
     "lint": "tsc --noEmit"
   },
   "dependencies": {
