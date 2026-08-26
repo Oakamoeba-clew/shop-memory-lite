@@ -1,0 +1,67 @@
+{
+  "expo": {
+    "name": "Shop Memory Lite",
+    "slug": "shop-memory-lite",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/images/icon.png",
+    "scheme": "shopmemorylite",
+    "userInterfaceStyle": "dark",
+    "ios": {
+      "supportsTablet": true,
+      "infoPlist": {
+        "NSMicrophoneUsageDescription": "Shop Memory Lite uses the microphone so you can hold to talk and capture shop notes on-device.",
+        "NSSpeechRecognitionUsageDescription": "Shop Memory Lite transcribes your notes on this device. Audio stays on the phone.",
+        "NSContactsUsageDescription": "Shop Memory Lite matches shop notes to people so you can send a follow-up."
+      },
+      "bundleIdentifier": "com.clew.shopmemorylite"
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#0C0E11",
+        "foregroundImage": "./assets/images/android-icon-foreground.png",
+        "backgroundImage": "./assets/images/android-icon-background.png",
+        "monochromeImage": "./assets/images/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false,
+      "permissions": [
+        "android.permission.RECORD_AUDIO",
+        "android.permission.READ_CONTACTS"
+      ],
+      "package": "com.clew.shopmemorylite"
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "single",
+      "favicon": "./assets/images/favicon.png"
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/images/splash-icon.png",
+          "resizeMode": "contain",
+          "backgroundColor": "#0C0E11"
+        }
+      ],
+      [
+        "expo-speech-recognition",
+        {
+          "microphonePermission": "Shop Memory Lite uses the microphone so you can hold to talk and capture shop notes on-device.",
+          "speechRecognitionPermission": "Shop Memory Lite transcribes your notes on this device. Audio stays on the phone."
+        }
+      ],
+      [
+        "expo-contacts",
+        {
+          "contactsPermission": "Shop Memory Lite matches shop notes to people so you can send a follow-up."
+        }
+      ],
+      "expo-sharing"
+    ],
+    "experiments": {
+      "typedRoutes": true
+    }
+  }
+}
