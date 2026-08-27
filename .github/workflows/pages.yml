@@ -31,7 +31,7 @@ jobs:
       - name: Prepare Pages
         run: |
           touch dist/.nojekyll
-          cp dist/index.html dist/404.html
+          node scripts/prepare-github-pages.js
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

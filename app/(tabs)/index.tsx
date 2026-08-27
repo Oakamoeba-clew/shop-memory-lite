@@ -1,6 +1,6 @@
 import * as Haptics from 'expo-haptics';
 import { router } from 'expo-router';
-import { useCallback, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import {
   KeyboardAvoidingView,
   Platform,
@@ -16,7 +16,7 @@ import { EmptyState } from '@/components/EmptyState';
 import { HoldToTalkButton } from '@/components/HoldToTalkButton';
 import { MemoryCard } from '@/components/MemoryCard';
 import { Pressable } from '@/components/Pressable';
-import { colors, space } from '@/constants/theme';
+import { colors, space, tabScrollPad } from '@/constants/theme';
 import { useMemory } from '@/context/MemoryContext';
 import { useHoldToTalk } from '@/hooks/useHoldToTalk';
 import { formatDay } from '@/lib/day';
@@ -54,6 +54,10 @@ export default function TalkScreen() {
     speech.stop();
   };
 
+  useEffect(() => {
+    if (speech.status === 'denied') setShowType(true);
+  }, [speech.status]);
+
   const saveTyped = () => {
     const text = typed.trim();
     if (!text) return;
@@ -84,7 +88,11 @@ export default function TalkScreen() {
           ) : null}
         </View>
 
-        {speech.error ? <Text style={styles.error}>{speech.error}</Text> : null}
+        {speech.error ? (
+          <Pressable onPress={() => setShowType(true)}>
+            <Text style={styles.error}>{speech.error}</Text>
+          </Pressable>
+        ) : null}
         {banner ? <Text style={styles.banner}>{banner}</Text> : null}
 
         <HoldToTalkButton
@@ -165,7 +173,7 @@ const styles = StyleSheet.create({
   },
   content: {
     padding: space.lg,
-    paddingBottom: 48,
+    paddingBottom: tabScrollPad,
     gap: space.md,
   },
   header: {

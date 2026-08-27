@@ -71,7 +71,8 @@ function WebClickable({
   ...rest
 }: PressableProps) {
   const [pressed, setPressed] = useState(false);
-  const resolvedStyle = typeof style === 'function' ? style({ pressed }) : style;
+  const state = { pressed } as never;
+  const resolvedStyle = typeof style === 'function' ? style(state) : style;
 
   const fire = (event: WebMouseEvent) => {
     if (disabled || !onPress) return;
@@ -107,7 +108,7 @@ function WebClickable({
           if (event.key === 'Enter' || event.key === ' ') fire(event);
         },
       } as ComponentProps<typeof View>)}>
-      {typeof children === 'function' ? children({ pressed }) : children}
+      {typeof children === 'function' ? children(state) : children}
     </View>
   );
 }

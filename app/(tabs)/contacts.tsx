@@ -5,7 +5,7 @@ import { Platform, ScrollView, StyleSheet, Text, TextInput, View } from 'react-n
 import { Button } from '@/components/Button';
 import { ContactRow } from '@/components/ContactRow';
 import { EmptyState } from '@/components/EmptyState';
-import { colors, space } from '@/constants/theme';
+import { colors, space, tabScrollPad } from '@/constants/theme';
 import { useMemory } from '@/context/MemoryContext';
 import { requestContactAccess } from '@/lib/contacts';
 
@@ -48,13 +48,29 @@ export default function ContactsScreen() {
   };
 
   return (
-    <ScrollView style={styles.screen} contentContainerStyle={styles.content}>
+    <ScrollView
+      style={styles.screen}
+      contentContainerStyle={styles.content}
+      keyboardShouldPersistTaps="handled">
       <View style={styles.header}>
         <Text style={styles.kicker}>People</Text>
         <Text style={styles.title}>Who the note is for</Text>
         <Text style={styles.sub}>
           Tag a buyer, a setup, or a vendor, then send the note from the capture.
         </Text>
+      </View>
+
+      <View style={styles.actions}>
+        <Button
+          label="Add to shop book"
+          onPress={() => {
+            setQuery('');
+            router.push('/add-contact');
+          }}
+        />
+        {Platform.OS === 'web' ? null : (
+          <Button label="Use phone contacts" kind="ghost" onPress={importPhone} />
+        )}
       </View>
 
       <TextInput
@@ -64,11 +80,6 @@ export default function ContactsScreen() {
         placeholderTextColor={colors.mute}
         style={styles.search}
       />
-
-      <View style={styles.actions}>
-        <Button label="Add to shop book" onPress={() => router.push('/add-contact')} />
-        <Button label="Use phone contacts" kind="ghost" onPress={importPhone} />
-      </View>
 
       {message ? <Text style={styles.ok}>{message}</Text> : null}
       {error ? <Text style={styles.error}>{error}</Text> : null}
@@ -102,7 +113,8 @@ const styles = StyleSheet.create({
     backgroundColor: colors.ink,
   },
   content: {
-    paddingBottom: 48,
+    paddingBottom: tabScrollPad,
+    flexGrow: 1,
   },
   header: {
     paddingHorizontal: space.lg,

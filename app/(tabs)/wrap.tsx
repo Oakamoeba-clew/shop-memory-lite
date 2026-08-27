@@ -5,7 +5,7 @@ import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { Button } from '@/components/Button';
 import { EmptyState } from '@/components/EmptyState';
 import { MemoryCard } from '@/components/MemoryCard';
-import { colors, space } from '@/constants/theme';
+import { colors, space, tabScrollPad } from '@/constants/theme';
 import { useMemory } from '@/context/MemoryContext';
 import { shareText } from '@/lib/shareNote';
 import { buildWrap } from '@/lib/wrap';
@@ -22,7 +22,10 @@ export default function WrapScreen() {
   };
 
   return (
-    <ScrollView style={styles.screen} contentContainerStyle={styles.content}>
+    <ScrollView
+      style={styles.screen}
+      contentContainerStyle={styles.content}
+      keyboardShouldPersistTaps="handled">
       <View style={styles.header}>
         <Text style={styles.kicker}>Today’s wrap</Text>
         <Text style={styles.title}>{wrap.title}</Text>
@@ -142,8 +145,9 @@ const styles = StyleSheet.create({
   },
   content: {
     padding: space.lg,
-    paddingBottom: 48,
+    paddingBottom: tabScrollPad,
     gap: space.md,
+    flexGrow: 1,
   },
   header: {
     gap: 6,
