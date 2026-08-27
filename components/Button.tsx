@@ -1,5 +1,6 @@
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text } from 'react-native';
 
+import { Pressable } from '@/components/Pressable';
 import { colors, radius, space } from '@/constants/theme';
 
 type Props = {

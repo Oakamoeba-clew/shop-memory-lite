@@ -19,11 +19,14 @@ export function AppShell({ children }: { children: ReactNode }) {
 const styles = StyleSheet.create({
   root: {
     flex: 1,
+    minHeight: 0,
+    height: '100%',
     backgroundColor: colors.ink,
     alignItems: 'center',
   },
   phone: {
     flex: 1,
+    minHeight: 0,
     width: '100%',
     maxWidth: Platform.OS === 'web' ? 430 : undefined,
     backgroundColor: colors.ink,
@@ -38,6 +41,7 @@ const styles = StyleSheet.create({
   },
   safe: {
     flex: 1,
+    minHeight: 0,
     backgroundColor: colors.ink,
   },
 });

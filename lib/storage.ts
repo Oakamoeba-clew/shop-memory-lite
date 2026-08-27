@@ -1,6 +1,6 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
-import { seedContacts } from './sample';
+import { seedContacts, stampSampleContacts } from './sample';
 import type { Memory, ShopContact } from './types';
 
 const MEMORIES_KEY = 'shop-memory-lite:memories';
@@ -27,7 +27,7 @@ export async function loadContacts(): Promise<ShopContact[]> {
   try {
     const parsed = JSON.parse(raw) as ShopContact[];
     if (!Array.isArray(parsed) || parsed.length === 0) return seedContacts;
-    return parsed;
+    return stampSampleContacts(parsed);
   } catch {
     return seedContacts;
   }

@@ -12,7 +12,7 @@ import { classifyKind } from '@/lib/classify';
 import { loadDeviceContacts, mergeContacts } from '@/lib/contacts';
 import { isSameLocalDay } from '@/lib/day';
 import { createId } from '@/lib/id';
-import { sampleMemories, seedContacts } from '@/lib/sample';
+import { sampleMemories, seedContacts, stampSampleContacts } from '@/lib/sample';
 import { loadContacts, loadMemories, saveContacts, saveMemories } from '@/lib/storage';
 import type { Memory, MemoryKind, MemorySource, ShopContact } from '@/lib/types';
 
@@ -66,7 +66,7 @@ export function MemoryProvider({ children }: { children: ReactNode }) {
       const [storedMemories, storedContacts] = await Promise.all([loadMemories(), loadContacts()]);
       if (cancelled) return;
       setMemories((current) => mergeById(storedMemories, current));
-      setContacts((current) => mergeContacts(storedContacts, current));
+      setContacts((current) => stampSampleContacts(mergeContacts(storedContacts, current)));
       setHydrated(true);
     })();
     return () => {
@@ -128,7 +128,7 @@ export function MemoryProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const loadSampleDay = useCallback(() => {
-    setContacts((current) => mergeContacts(current, seedContacts));
+    setContacts((current) => stampSampleContacts(mergeContacts(current, seedContacts)));
     setMemories((current) => {
       const existingText = new Set(current.map((memory) => memory.text.trim().toLowerCase()));
       const fresh = sampleMemories().filter(

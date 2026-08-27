@@ -28,3 +28,6 @@ export const radius = {
   lg: 24,
   pill: 999,
 } as const;
+
+/** Extra scroll padding so tab-screen content clears the bottom nav. */
+export const tabScrollPad = 112;

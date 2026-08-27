@@ -1,6 +1,7 @@
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
 
-import { colors, radius, space } from '@/constants/theme';
+import { Pressable } from '@/components/Pressable';
+import { colors, space } from '@/constants/theme';
 import { initials } from '@/lib/contacts';
 import type { ShopContact } from '@/lib/types';
 
@@ -28,11 +29,19 @@ export function ContactRow({
       <View style={styles.copy}>
         <Text style={styles.name}>{contact.name}</Text>
         <Text style={styles.meta} numberOfLines={1}>
-          {[contact.role, contact.company].filter(Boolean).join(' · ') ||
+          {[
+            contact.sample ? 'Sample' : null,
+            contact.role,
+            contact.company,
+          ]
+            .filter(Boolean)
+            .join(' · ') ||
             (contact.source === 'device' ? 'From your contacts' : 'Shop book')}
         </Text>
       </View>
-      <Text style={styles.source}>{contact.source === 'device' ? 'Phone' : 'Shop'}</Text>
+      <Text style={styles.source}>
+        {contact.sample ? 'Sample' : contact.source === 'device' ? 'Phone' : 'Shop'}
+      </Text>
     </Pressable>
   );
 }

@@ -1,5 +1,6 @@
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
 
+import { Pressable } from '@/components/Pressable';
 import { colors, radius, space } from '@/constants/theme';
 import { kindLabels } from '@/lib/classify';
 import { formatTime } from '@/lib/day';
@@ -33,7 +34,7 @@ export function MemoryCard({
         {memory.sentAt ? <Text style={styles.sent}>Sent</Text> : null}
         {people.length ? (
           <Text style={styles.people} numberOfLines={1}>
-            {people.map((person) => person.name).join(', ')}
+            {people.map((person) => (person.sample ? `${person.name} (sample)` : person.name)).join(', ')}
           </Text>
         ) : null}
       </View>

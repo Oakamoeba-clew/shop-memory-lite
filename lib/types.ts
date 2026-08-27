@@ -10,6 +10,8 @@ export type ShopContact = {
   phone?: string;
   email?: string;
   source: ContactSource;
+  /** Seeded demo people, not a real shop book entry. */
+  sample?: boolean;
 };
 
 export type Memory = {

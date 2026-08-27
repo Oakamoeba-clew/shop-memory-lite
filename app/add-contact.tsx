@@ -1,6 +1,6 @@
 import { router } from 'expo-router';
 import { useState, type ComponentProps } from 'react';
-import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
+import { ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 
 import { Button } from '@/components/Button';
 import { colors, space } from '@/constants/theme';
@@ -33,28 +33,26 @@ export default function AddContactScreen() {
 
   return (
     <ScrollView style={styles.screen} contentContainerStyle={styles.content}>
-      <Pressable onPress={() => router.back()}>
-        <Text style={styles.back}>Close</Text>
-      </Pressable>
+      <Button label="Close" kind="ghost" onPress={() => router.back()} />
       <Text style={styles.kicker}>Shop book</Text>
       <Text style={styles.title}>Add a person</Text>
       <Text style={styles.sub}>Kept on this device. Use it when the phone contacts list is the wrong book.</Text>
 
-      <Field label="Name" value={name} onChangeText={setName} placeholder="Dana Ruiz" />
-      <Field label="Role" value={role} onChangeText={setRole} placeholder="Buyer" />
-      <Field label="Company" value={company} onChangeText={setCompany} placeholder="Lehigh Aerospace" />
+      <Field label="Name" value={name} onChangeText={setName} placeholder="Name" />
+      <Field label="Role" value={role} onChangeText={setRole} placeholder="Buyer, setup, vendor" />
+      <Field label="Company" value={company} onChangeText={setCompany} placeholder="Shop or company" />
       <Field
         label="Phone"
         value={phone}
         onChangeText={setPhone}
-        placeholder="4845550142"
+        placeholder="Phone"
         keyboardType="phone-pad"
       />
       <Field
         label="Email"
         value={email}
         onChangeText={setEmail}
-        placeholder="dana@example.com"
+        placeholder="Email"
         keyboardType="email-address"
       />
 
@@ -87,10 +85,6 @@ const styles = StyleSheet.create({
     padding: space.lg,
     paddingBottom: 48,
     gap: space.md,
-  },
-  back: {
-    color: colors.brassSoft,
-    fontWeight: '700',
   },
   kicker: {
     color: colors.brassSoft,

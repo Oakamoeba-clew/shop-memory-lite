@@ -1,10 +1,9 @@
 import * as Haptics from 'expo-haptics';
 import { router } from 'expo-router';
-import { useCallback, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import {
   KeyboardAvoidingView,
   Platform,
-  Pressable,
   ScrollView,
   StyleSheet,
   Text,
@@ -16,7 +15,8 @@ import { Button } from '@/components/Button';
 import { EmptyState } from '@/components/EmptyState';
 import { HoldToTalkButton } from '@/components/HoldToTalkButton';
 import { MemoryCard } from '@/components/MemoryCard';
-import { colors, space } from '@/constants/theme';
+import { Pressable } from '@/components/Pressable';
+import { colors, space, tabScrollPad } from '@/constants/theme';
 import { useMemory } from '@/context/MemoryContext';
 import { useHoldToTalk } from '@/hooks/useHoldToTalk';
 import { formatDay } from '@/lib/day';
@@ -54,6 +54,10 @@ export default function TalkScreen() {
     speech.stop();
   };
 
+  useEffect(() => {
+    if (speech.status === 'denied') setShowType(true);
+  }, [speech.status]);
+
   const saveTyped = () => {
     const text = typed.trim();
     if (!text) return;
@@ -71,19 +75,24 @@ export default function TalkScreen() {
       style={styles.screen}
       behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
       <ScrollView
+        style={styles.scroll}
         contentContainerStyle={styles.content}
         keyboardShouldPersistTaps="handled">
         <View style={styles.header}>
           <Text style={styles.kicker}>Shop Memory Lite</Text>
           <Text style={styles.title}>{formatDay()}</Text>
-          <Text style={styles.sub}>
-            {speech.onDevice
-              ? 'Speech stays on this device. No paywall.'
-              : 'Browser preview uses the Web Speech API. On a phone, capture is on-device.'}
-          </Text>
+          {Platform.OS === 'web' ? (
+            <Text style={styles.sub}>
+              Allow the microphone to talk the note in this browser, or type it.
+            </Text>
+          ) : null}
         </View>
 
-        {speech.error ? <Text style={styles.error}>{speech.error}</Text> : null}
+        {speech.error ? (
+          <Pressable onPress={() => setShowType(true)}>
+            <Text style={styles.error}>{speech.error}</Text>
+          </Pressable>
+        ) : null}
         {banner ? <Text style={styles.banner}>{banner}</Text> : null}
 
         <HoldToTalkButton
@@ -156,11 +165,15 @@ export default function TalkScreen() {
 const styles = StyleSheet.create({
   screen: {
     flex: 1,
+    minHeight: 0,
     backgroundColor: colors.ink,
+  },
+  scroll: {
+    flex: 1,
   },
   content: {
     padding: space.lg,
-    paddingBottom: 48,
+    paddingBottom: tabScrollPad,
     gap: space.md,
   },
   header: {

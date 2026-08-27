@@ -23,6 +23,11 @@ export default function TabLayout() {
           letterSpacing: 0.4,
         },
         tabBarHideOnKeyboard: true,
+        sceneStyle: {
+          backgroundColor: colors.ink,
+          flex: 1,
+          minHeight: 0,
+        },
       }}>
       <Tabs.Screen
         name="index"
