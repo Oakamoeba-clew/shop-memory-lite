@@ -1,7 +1,6 @@
 import { router, useLocalSearchParams } from 'expo-router';
 import { useMemo, useState } from 'react';
 import {
-  Pressable,
   ScrollView,
   StyleSheet,
   Text,
@@ -11,6 +10,7 @@ import {
 
 import { Button } from '@/components/Button';
 import { ContactRow } from '@/components/ContactRow';
+import { Pressable } from '@/components/Pressable';
 import { colors, space } from '@/constants/theme';
 import { useMemory } from '@/context/MemoryContext';
 import { sendEmail, sendSms, shareText } from '@/lib/shareNote';
@@ -85,7 +85,7 @@ export default function SendScreen() {
       <Text style={styles.kicker}>Send a note</Text>
       <Text style={styles.title}>Get it off the floor</Text>
       <Text style={styles.sub}>
-        SMS, email, or the system share sheet. Lite never gates sending.
+        SMS, email, or the system share sheet.
       </Text>
 
       <Text style={styles.label}>Note</Text>

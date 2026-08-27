@@ -1,9 +1,10 @@
 import { router, useLocalSearchParams } from 'expo-router';
 import { useMemo, useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
+import { ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 
 import { Button, Chip } from '@/components/Button';
 import { ContactRow } from '@/components/ContactRow';
+import { Pressable } from '@/components/Pressable';
 import { colors, space } from '@/constants/theme';
 import { useMemory } from '@/context/MemoryContext';
 import { kindLabels } from '@/lib/classify';

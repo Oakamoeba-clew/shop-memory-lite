@@ -4,7 +4,6 @@ import { useCallback, useState } from 'react';
 import {
   KeyboardAvoidingView,
   Platform,
-  Pressable,
   ScrollView,
   StyleSheet,
   Text,
@@ -16,6 +15,7 @@ import { Button } from '@/components/Button';
 import { EmptyState } from '@/components/EmptyState';
 import { HoldToTalkButton } from '@/components/HoldToTalkButton';
 import { MemoryCard } from '@/components/MemoryCard';
+import { Pressable } from '@/components/Pressable';
 import { colors, space } from '@/constants/theme';
 import { useMemory } from '@/context/MemoryContext';
 import { useHoldToTalk } from '@/hooks/useHoldToTalk';
@@ -71,16 +71,17 @@ export default function TalkScreen() {
       style={styles.screen}
       behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
       <ScrollView
+        style={styles.scroll}
         contentContainerStyle={styles.content}
         keyboardShouldPersistTaps="handled">
         <View style={styles.header}>
           <Text style={styles.kicker}>Shop Memory Lite</Text>
           <Text style={styles.title}>{formatDay()}</Text>
-          <Text style={styles.sub}>
-            {speech.onDevice
-              ? 'Speech stays on this device. No paywall.'
-              : 'Browser preview uses the Web Speech API. On a phone, capture is on-device.'}
-          </Text>
+          {Platform.OS === 'web' ? (
+            <Text style={styles.sub}>
+              Allow the microphone to talk the note in this browser, or type it.
+            </Text>
+          ) : null}
         </View>
 
         {speech.error ? <Text style={styles.error}>{speech.error}</Text> : null}
@@ -156,7 +157,11 @@ export default function TalkScreen() {
 const styles = StyleSheet.create({
   screen: {
     flex: 1,
+    minHeight: 0,
     backgroundColor: colors.ink,
+  },
+  scroll: {
+    flex: 1,
   },
   content: {
     padding: space.lg,

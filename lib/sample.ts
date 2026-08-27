@@ -10,6 +10,7 @@ export const seedContacts: ShopContact[] = [
     phone: '4845550142',
     email: 'dana.ruiz@example.com',
     source: 'shop',
+    sample: true,
   },
   {
     id: 'shop_mike',
@@ -18,6 +19,7 @@ export const seedContacts: ShopContact[] = [
     company: 'Floor',
     phone: '6105550198',
     source: 'shop',
+    sample: true,
   },
   {
     id: 'shop_priya',
@@ -26,6 +28,7 @@ export const seedContacts: ShopContact[] = [
     company: 'Ryerson',
     email: 'priya.shah@example.com',
     source: 'shop',
+    sample: true,
   },
   {
     id: 'shop_luis',
@@ -34,8 +37,17 @@ export const seedContacts: ShopContact[] = [
     company: 'Floor',
     phone: '6105550174',
     source: 'shop',
+    sample: true,
   },
 ];
+
+const seedIds = new Set(seedContacts.map((contact) => contact.id));
+
+export function stampSampleContacts(contacts: ShopContact[]): ShopContact[] {
+  return contacts.map((contact) =>
+    contact.sample || seedIds.has(contact.id) ? { ...contact, sample: true } : contact,
+  );
+}
 
 function hoursAgo(hours: number): string {
   return new Date(Date.now() - hours * 60 * 60 * 1000).toISOString();

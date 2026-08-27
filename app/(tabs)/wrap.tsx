@@ -27,7 +27,7 @@ export default function WrapScreen() {
         <Text style={styles.kicker}>Today’s wrap</Text>
         <Text style={styles.title}>{wrap.title}</Text>
         <Text style={styles.sub}>
-          End of shift, one page: what got said, who it belongs to, and what still needs a call. Unlocked in Lite.
+          End of shift, one page: what got said, who it belongs to, and what still needs a call.
         </Text>
       </View>
 
@@ -110,7 +110,7 @@ export default function WrapScreen() {
       )}
 
       <Text style={styles.footer}>
-        Shop Memory Lite is free. Every feature is unlocked. Notes stay on this device — there is no account and no paywall.
+        Notes stay on this device.
       </Text>
     </ScrollView>
   );
@@ -137,6 +137,7 @@ function Section({ title, children }: { title: string; children: ReactNode }) {
 const styles = StyleSheet.create({
   screen: {
     flex: 1,
+    minHeight: 0,
     backgroundColor: colors.ink,
   },
   content: {

@@ -60,13 +60,17 @@ export function buildWrap(
   if (people.length) {
     lines.push('People');
     people.forEach((contact) => {
-      const bits = [contact.name, contact.role, contact.company].filter(Boolean);
+      const bits = [
+        contact.sample ? `${contact.name} (sample)` : contact.name,
+        contact.role,
+        contact.company,
+      ].filter(Boolean);
       lines.push(`• ${bits.join(' · ')}`);
     });
     lines.push('');
   }
 
-  lines.push('Lite is unlocked. No paywall. Notes stay on this device.');
+  lines.push('Notes stay on this device.');
 
   return {
     title,

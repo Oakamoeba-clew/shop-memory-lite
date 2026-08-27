@@ -1,8 +1,9 @@
 import { router } from 'expo-router';
 import { useState, type ComponentProps } from 'react';
-import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
+import { ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 
 import { Button } from '@/components/Button';
+import { Pressable } from '@/components/Pressable';
 import { colors, space } from '@/constants/theme';
 import { useMemory } from '@/context/MemoryContext';
 

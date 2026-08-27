@@ -53,7 +53,7 @@ export default function ContactsScreen() {
         <Text style={styles.kicker}>People</Text>
         <Text style={styles.title}>Who the note is for</Text>
         <Text style={styles.sub}>
-          Tag a buyer, a setup, or a vendor, then send the note from the capture. Lite does not lock this behind a paywall.
+          Tag a buyer, a setup, or a vendor, then send the note from the capture.
         </Text>
       </View>
 
@@ -98,6 +98,7 @@ export default function ContactsScreen() {
 const styles = StyleSheet.create({
   screen: {
     flex: 1,
+    minHeight: 0,
     backgroundColor: colors.ink,
   },
   content: {
